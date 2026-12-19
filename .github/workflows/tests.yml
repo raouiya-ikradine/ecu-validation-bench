@@ -1,0 +1,35 @@
+name: Tests UDS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install --upgrade pip
+          pip install python-can cantools can-isotp udsoncan pytest pytest-html
+
+      - name: Lancer les tests
+        run: |
+          mkdir -p reports
+          python -m pytest -v --html=reports/rapport_tests.html --self-contained-html
+
+      - name: Publier le rapport HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests
+          path: reports/rapport_tests.html
