@@ -11,6 +11,7 @@ class EngineEcu:
         self.db = cantools.database.load_file(dbc_path)
         self.msg = self.db.get_message_by_name("ENGINE_STATUS")
         self.period = period
+        self.overrides = {}  # DEFAUT : valeurs forcées pour l'injection de défauts
         self._stop = threading.Event()
         self._thread = threading.Thread(target=self._run, daemon=True)
 
@@ -25,7 +26,10 @@ class EngineEcu:
     def _run(self):
         step = 0
         while not self._stop.is_set():
-            data = self.msg.encode(self._values(step))            # cantools : encode
+            valeurs = self._values(step)
+            valeurs.update(self.overrides)                         # DEFAUT : écrase les valeurs
+            # DEFAUT : sans valeur forcée, cantools vérifie les plages du DBC (strict)
+            data = self.msg.encode(valeurs, strict=not self.overrides)
             frame = can.Message(arbitration_id=self.msg.frame_id,
                                 data=data, is_extended_id=False)
             self.bus.send(frame)                                   # python-can : send

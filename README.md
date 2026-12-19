@@ -16,7 +16,9 @@ Stack : Python, python-can, cantools, UDS (ISO 14229), ISO-TP, pytest, GitHub Ac
 ## Lancer les tests
 
     python -m pytest -v --html=reports/rapport_tests.html --self-contained-html
-
 ## Statut
 
-En cours : l'injection de défauts (ECU muet, valeur hors plage, retard de réponse) est en cours de développement.
+Fonctionnel : réseau CAN, UDS, tests pytest, intégration continue, injection de défauts.
+
+- Injection de défauts : ECU muet, valeur hors plage, retard de réponse UDS
+- Injection de défauts : ECU muet, valeur hors plage, retard de réponse UDS
